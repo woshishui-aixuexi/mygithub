@@ -19,9 +19,10 @@
 
 ## 风险
 
-- 知识库 `.obsidian/plugins/git-vault-sync/data.json` 中**存在明文 GitHub PAT（`ghp_…`）**，且该插件 `remoteUrl` 指向 `mygithub`。建议立即轮换 / 吊销该 PAT，并确保该文件不被任何同步工具推送。
-- 该 Obsidian 插件若在知识库开启自动同步，可能把 867MB 知识库推到 `mygithub` 的 `main`，与现有仓库内容冲突。建议禁用，或改为专用分支 / 仓库。
-- 本仓库的 `.gitignore` 已加入凭据与大文件规则作为兜底，但不能替代轮换凭据。
+- 知识库 `.obsidian/plugins/git-vault-sync/data.json` 中**存在明文 GitHub PAT（`ghp_…`）**，且该插件 `remoteUrl` 指向 `mygithub`。建议立即在 GitHub 吊销 / 轮换该 PAT。
+- 已核实：该插件源码自身把 `${configDir}/plugins/${id}/data.json` 列入 `alwaysExclude`，同步时会跳过该文件；`mygithub` 仓库 `.gitignore` 已包含 `.obsidian/`；本地克隆历史未发现 `.obsidian` 或 `ghp_` 明文。当前 vault 的 `autoSyncEnabled=false`。
+- 该 Obsidian 插件若在知识库开启自动同步，可能把整个 vault（约 867MB）推到 `mygithub` 的 `main`，与现有仓库内容冲突。建议继续禁用，或改为专用分支 / 仓库并显式排除 `.obsidian/`、`.workbuddy/`、`.cache/`、`spaces/` 资产等。
+- 本仓库的 `.gitignore` 已加入凭据与大文件规则作为兜底，但不能替代轮换凭据。明文 token 仍可能被其他同步/备份工具带走，务必轮换并使用最小权限、带有效期的替代 token。
 
 ## 下一步（建议）
 
