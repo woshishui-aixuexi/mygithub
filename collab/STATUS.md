@@ -8,13 +8,14 @@
 - [x] 建立协同分支 `dsh/workbuddy-collab`，新增 `collab/` 工作台
 - [x] 将《WorkBuddy × GitHub × dsh 协同方案》纳入仓库，GitHub 成为三方共享事实来源
 - [x] 核查仓库历史，未发现明文 token / 密钥
+- [x] 已推送分支 `dsh/workbuddy-collab` 到 origin（SSH 认证通过，push 需在授权 full access 下执行）
 
 ## 待确认与阻塞
 
-- [ ] **推送与 PR**：本机 DSH 沙箱内 git/ssh 子进程受限（`couldn't create signal pipe`），需要在授权（full access）下完成 push；若 SSH / HTTPS 认证失败，需用户确认新的 PAT 或 SSH key
+- [ ] **PR**：分支已就绪，尚未开 PR。链接：<https://github.com/woshishui-aixuexi/mygithub/pull/new/dsh/workbuddy-collab> ；可由 WorkBuddy 用 GitHub 连接器 `create_pull_request` 创建，或由用户在浏览器创建
 - [ ] **DSH headless**：`dsh --profile headless` 缺少 `DEEPSEEK_API_KEY`，WorkBuddy 暂无法通过命令行调用 DSH；当前 DSH 通过 Web 会话（deepseek 账号）运行
 - [ ] **DSH 直连 GitHub MCP**：未配置（需独立 PAT）；未启用
-- [ ] **WorkBuddy 侧**：建议用 GitHub 连接器读取本分支 / PR，确认协同流程
+- [ ] **WorkBuddy 侧**：请用 GitHub 连接器读取本分支 / PR，确认协同流程
 
 ## 风险
 
