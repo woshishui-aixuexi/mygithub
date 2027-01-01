@@ -36,6 +36,7 @@
 
 ## 安全红线
 
+- 本仓库为 **public**（2027-01-01 核实），任何 push 都会公开可见。
 - 禁止提交任何 token、密钥、`.env`、`*.key`、`*.pem`，以及 `.obsidian/plugins/git-vault-sync/data.json`。
 - PAT 只存环境变量；WorkBuddy 连接器凭据**不导出**给 DSH。
 - DSH 如需直连 GitHub MCP，使用单独创建的最小权限 PAT（Contents / Issues / Pull requests），不复用 Obsidian 插件或 WorkBuddy 连接器的令牌。
@@ -45,3 +46,4 @@
 
 - 协同方案：`collab/WorkBuddy_GitHub_dsh协同方案.md`
 - 当前状态：`collab/STATUS.md`
+- headless 与凭据配置：`collab/headless-配置与凭据.md`

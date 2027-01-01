@@ -12,11 +12,14 @@
 - [x] 旧 Classic PAT 已吊销（GitHub 安全日志记录 ending `LP0girVs`）
 - [x] 知识库 `.obsidian/plugins/git-vault-sync/data.json` 中的旧 token 值已清空（2027-01-01）
 - [x] 新建 WorkBuddy 交接单：`collab/inbox/2027-01-01-dsh-to-workbuddy.md`
+- [x] headless profile 安装 `dsh-our-free-model@2.1.0`（可供免费模型使用）；实测免费通道当前受限（OpenCode 配额 / Kilo 超时），已恢复默认模型
+- [x] 新增《DSH headless：免费通道与凭据配置》：`collab/headless-配置与凭据.md`
+- [x] 核实 `mygithub` 为 public 仓库，仓库内不得出现任何密钥
 
 ## 待确认与阻塞
 
 - [ ] **PR**：分支已就绪，尚未开 PR。链接：<https://github.com/woshishui-aixuexi/mygithub/pull/new/dsh/workbuddy-collab> ；可由 WorkBuddy 用 GitHub 连接器 `create_pull_request` 创建，或由用户在浏览器创建
-- [ ] **DSH headless**：`dsh --profile headless` 缺少 `DEEPSEEK_API_KEY`，WorkBuddy 暂无法通过命令行调用 DSH；当前 DSH 通过 Web 会话（deepseek 账号）运行
+- [ ] **DSH headless**：已装 `dsh-our-free-model`，但免费通道当前 RATE_LIMIT/超时；需在 DSH Web Models 存 Key（或用户环境变量 `DEEPSEEK_API_KEY`）后 WorkBuddy 才能调用 `dsh --profile headless`；当前 DSH 会话通过 Web 运行（deepseek-official）
 - [ ] **DSH 直连 GitHub MCP**：未配置（需独立 PAT）；未启用
 - [ ] **WorkBuddy 侧**：请用 GitHub 连接器读取本分支 / PR，确认协同流程
 
