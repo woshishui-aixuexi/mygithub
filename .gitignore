@@ -1,3 +1,23 @@
 .obsidian/
 .idea/
 *.log
+
+# 凭据 / 密钥（严禁入库）
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.token
+**/git-vault-sync/data.json
+**/connector-secrets*
+.workbuddy/
+
+# 大文件 / 应用状态（知识库资源留在 E:）
+*.mp4
+*.mov
+*.pptx
+*.sqlite
+*.db
+*.zip
+*.7z
