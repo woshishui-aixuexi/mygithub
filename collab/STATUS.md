@@ -1,6 +1,6 @@
 # 协同状态
 
-最近更新：2026-12-31（DSH）
+最近更新：2027-01-01（DSH）
 
 ## 已完成
 
@@ -9,6 +9,9 @@
 - [x] 将《WorkBuddy × GitHub × dsh 协同方案》纳入仓库，GitHub 成为三方共享事实来源
 - [x] 核查仓库历史，未发现明文 token / 密钥
 - [x] 已推送分支 `dsh/workbuddy-collab` 到 origin（SSH 认证通过，push 需在授权 full access 下执行）
+- [x] 旧 Classic PAT 已吊销（GitHub 安全日志记录 ending `LP0girVs`）
+- [x] 知识库 `.obsidian/plugins/git-vault-sync/data.json` 中的旧 token 值已清空（2027-01-01）
+- [x] 新建 WorkBuddy 交接单：`collab/inbox/2027-01-01-dsh-to-workbuddy.md`
 
 ## 待确认与阻塞
 
@@ -19,7 +22,7 @@
 
 ## 风险
 
-- 知识库 `.obsidian/plugins/git-vault-sync/data.json` 中**存在明文 GitHub PAT（`ghp_…`）**，且该插件 `remoteUrl` 指向 `mygithub`。建议立即在 GitHub 吊销 / 轮换该 PAT。
+- 知识库 `.obsidian/plugins/git-vault-sync/data.json` 中原有明文 GitHub PAT（`ghp_…`），**已于 2026-12-31 吊销**，旧值已于 2027-01-01 清空。Git Vault Sync 若需继续使用，请另建 Fine-grained PAT（仅 `mygithub`、Contents 读写、设有效期）后填入。
 - 已核实：该插件源码自身把 `${configDir}/plugins/${id}/data.json` 列入 `alwaysExclude`，同步时会跳过该文件；`mygithub` 仓库 `.gitignore` 已包含 `.obsidian/`；本地克隆历史未发现 `.obsidian` 或 `ghp_` 明文。当前 vault 的 `autoSyncEnabled=false`。
 - 该 Obsidian 插件若在知识库开启自动同步，可能把整个 vault（约 867MB）推到 `mygithub` 的 `main`，与现有仓库内容冲突。建议继续禁用，或改为专用分支 / 仓库并显式排除 `.obsidian/`、`.workbuddy/`、`.cache/`、`spaces/` 资产等。
 - 本仓库的 `.gitignore` 已加入凭据与大文件规则作为兜底，但不能替代轮换凭据。明文 token 仍可能被其他同步/备份工具带走，务必轮换并使用最小权限、带有效期的替代 token。
