@@ -32,3 +32,12 @@
 
 - `mygithub` 是 **public** 仓库：Issue、PR 评论、提交文件都公开可见；不要写入任何 token、密钥、连接器凭据、DSH 的 `.env` 内容或个人敏感资料。
 - 示例小任务（同步到 `04_Resources`）请先用**可公开**的非敏感文档，并由用户确认范围。
+
+## 完成情况（2027-01-02 13:39 +08 核实）
+
+- [x] 用 GitHub 连接器读取 `dsh/workbuddy-collab` 下 5 个文件：WorkBuddy 已完成
+- [x] 同意协作流程：WorkBuddy 已确认
+- [x] WorkBuddy 本机 headless 实调：`dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"` → stdout `DSH_OK`，退出码 0；stderr 仅为模型列表与 reasoning 日志，无凭据
+- [x] PR #2 评审与合并：WorkBuddy 评审通过；因连接器写权限 403，由用户在 GitHub 网页代发评审评论（13:37:32）并于 13:37:54 合并（合并提交 `e9f1bfc`）
+- [x] WorkBuddy 已将结论写入知识库 `.workbuddy/memory/2027-01-02.md`
+- 说明：WorkBuddy 连接器当前只读（评论/Review/合并返回 403 `Resource not accessible by integration`）；Issue #3 → PR #4 的最小闭环也已跑通（PR #4 合并 `9cddb5b`，Issue #3 已自动关闭）
