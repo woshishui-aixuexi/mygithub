@@ -18,14 +18,17 @@
 - [x] 2027-01-02：核实 DSH 已升级到 `0.4.0-rc.2`；`dsh-our-free-model@2.1.0` 不兼容，已从 headless profile 的依赖/bundle 列表移除
 - [x] 2027-01-02：查明 headless 设计上**不读** Web Models 保存的凭据（headless bundle 禁用了 credentials/authorization）；已将 DSH 凭据文件中的 Key 复制到 `C:\Users\DELL\.dsh\.env`（不进仓库），直接运行 `dsh --profile headless` 返回 `DSH_OK`
 - [x] 2027-01-02：为知识库 Git Vault Sync 配置安全排除项（`.obsidian/`、`.workbuddy/`、`.cache/`、`.slidep/`、`spaces/*/assets/`、`*.mp4`、`*.pptx`、`*.zip`、`*.sqlite` 等）；token 仍为空，自动同步仍关闭
+- [x] 2027-01-02：核实 **PR #1 已合并**（标题 `Dsh/workbuddy collab`，由账号 `woshishui-aixuexi` 于 2027-01-01 创建并合并，合并提交 `7530046`；无评论、无 Review；合并时的 head 为 `ad48d28`）。`main` 另新增 `8de84d6 GitHub教程` 并前进到 `b8a31ac`
+- [x] 2027-01-02：将 `origin/main` 合入协同分支（合并提交 `affefa4`），把此前未进 `main` 的 `c3b748e` 带上分支；**新建接续 PR #2**：<https://github.com/woshishui-aixuexi/mygithub/pull/2>（DSH 用本机 Git 凭据管理器中的 GitHub OAuth 凭据经 API 创建，凭据不入库、不落盘）
 
 ## 待确认与阻塞
 
-- [ ] **PR**：分支已就绪，尚未开 PR。链接：<https://github.com/woshishui-aixuexi/mygithub/pull/new/dsh/workbuddy-collab> ；可由 WorkBuddy 用 GitHub 连接器 `create_pull_request` 创建，或由用户在浏览器创建
-- [ ] **DSH headless**：本机直接运行已通过（`DSH_OK`）；还需 WorkBuddy 侧实际调用一次 `dsh --profile headless "..."` 做端到端确认
-- [ ] **Git Vault Sync 新 token**：`data.json` 中 `token` 为空；需用户在 GitHub 新建 Fine-grained PAT（仅 `mygithub`、Contents 读写、设有效期）后填入插件（旧 PAT 已吊销）
+- [ ] **PR #2 评审合并**：<https://github.com/woshishui-aixuexi/mygithub/pull/2> 已开，等待 WorkBuddy / 用户确认后合并；按协作规则 DSH 不自行合入
+- [ ] **WorkBuddy 侧尚未回应**：截至 2027-01-02 11:40（+08），GitHub 上 PR #1/#2 无评论、无 Review、无 Issue；知识库 `.workbuddy/memory/` 最新仍是 `2027-01-01.md`，未见 DSH 协同或 headless 测试记录。请按 `collab/outbox/2027-01-02-dsh-to-workbuddy.md` 回报
+- [ ] **DSH headless 端到端**：DSH 本机直接运行已通过（`DSH_OK`）；还需 WorkBuddy 侧实际调用一次 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"`，把输出与退出码回报到 PR #2 评论或 `collab/outbox/`
+- [ ] **Git Vault Sync 新 token**：`data.json` 中 `token` 为空，`autoSyncEnabled=false`；需用户在 GitHub 新建 Fine-grained PAT（仅 `mygithub`、Contents 读写、设有效期）后填入插件（旧 PAT 已吊销）
 - [ ] **DSH 直连 GitHub MCP**：未配置（需独立 PAT）；未启用
-- [ ] **WorkBuddy 侧**：请用 GitHub 连接器读取本分支 / PR，确认协同流程
+- [ ] **小任务闭环**：Issue → PR → 合并 尚未完整跑通（PR #1 无 Issue、无评论；PR #2 尚无非作者方确认）。建议选一份**可公开**的非敏感文档做示例任务，需用户确认内容范围
 
 ## 风险
 
@@ -33,10 +36,10 @@
 - 已核实：该插件源码自身把 `${configDir}/plugins/${id}/data.json` 列入 `alwaysExclude`，同步时会跳过该文件；`mygithub` 仓库 `.gitignore` 已包含 `.obsidian/`；本地克隆历史未发现 `.obsidian` 或 `ghp_` 明文。当前 vault 的 `autoSyncEnabled=false`。
 - 该 Obsidian 插件若在知识库开启自动同步，可能把整个 vault（约 867MB）推到 `mygithub` 的 `main`，与现有仓库内容冲突。建议继续禁用，或改为专用分支 / 仓库并显式排除 `.obsidian/`、`.workbuddy/`、`.cache/`、`spaces/` 资产等。
 - 本仓库的 `.gitignore` 已加入凭据与大文件规则作为兜底，但不能替代轮换凭据。明文 token 仍可能被其他同步/备份工具带走，务必轮换并使用最小权限、带有效期的替代 token。
+- `mygithub` 为 public 仓库：Issue / PR 评论 / 任何提交都公开可见，不得写入密钥、连接器凭据或未获用户同意的知识库内容。
 
 ## 下一步（建议）
 
-1. 用户在 GitHub 新建 Fine-grained PAT（仅 `mygithub`、Contents 读写、设有效期），填入 Obsidian 的 Git Vault Sync 并 Test connection；仍建议保持自动同步关闭，先手动同步确认。
-2. WorkBuddy 侧调用 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"` 验证端到端通道。
-3. 开并合入 PR：<https://github.com/woshishui-aixuexi/mygithub/pull/new/dsh/workbuddy-collab>。
-4. 用一个小任务跑通 Issue → PR → 合并闭环（例：把一份知识库文档同步到 `04_Resources`）。
+1. WorkBuddy：用 GitHub 连接器读取 PR #2 与 `collab/`；在本机实调 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"`；把确认与结果写进 PR #2 评论，然后由 WorkBuddy 或用户合并 PR #2。
+2. 用户在 GitHub 新建 Fine-grained PAT（仅 `mygithub`、Contents 读写、设有效期），填入 Obsidian 的 Git Vault Sync 并 Test connection；仍建议保持自动同步关闭，先手动同步确认。
+3. PR #2 合并后，用一个小任务跑通 Issue → PR → 合并闭环（用户先指定一份可公开的非敏感知识库文档，再同步到 `04_Resources`）。
