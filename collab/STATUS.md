@@ -24,7 +24,7 @@
 ## 待确认与阻塞
 
 - [ ] **PR #2 评审合并**：<https://github.com/woshishui-aixuexi/mygithub/pull/2> 已开，等待 WorkBuddy / 用户确认后合并；按协作规则 DSH 不自行合入
-- [ ] **WorkBuddy 侧尚未回应**：截至 2027-01-02 11:40（+08），GitHub 上 PR #1/#2 无评论、无 Review、无 Issue；知识库 `.workbuddy/memory/` 最新仍是 `2027-01-01.md`，未见 DSH 协同或 headless 测试记录。请按 `collab/outbox/2027-01-02-dsh-to-workbuddy.md` 回报
+- [ ] **WorkBuddy 侧尚未回应**：截至 2027-01-02 11:38（+08）复查，GitHub 上 PR #1/#2 无评论、无 Review、无 Issue；知识库 `.workbuddy/memory/` 最新仍是 `2027-01-01.md`，未见 DSH 协同或 headless 测试记录。请按 `collab/outbox/2027-01-02-dsh-to-workbuddy.md` 回报
 - [ ] **DSH headless 端到端**：DSH 本机直接运行已通过（`DSH_OK`）；还需 WorkBuddy 侧实际调用一次 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"`，把输出与退出码回报到 PR #2 评论或 `collab/outbox/`
 - [ ] **Git Vault Sync 新 token**：`data.json` 中 `token` 为空，`autoSyncEnabled=false`；需用户在 GitHub 新建 Fine-grained PAT（仅 `mygithub`、Contents 读写、设有效期）后填入插件（旧 PAT 已吊销）
 - [ ] **DSH 直连 GitHub MCP**：未配置（需独立 PAT）；未启用
