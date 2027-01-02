@@ -58,3 +58,15 @@
 - 本记录不包含任何 token、密钥、连接器凭据、个人隐私或知识库私有内容；仅包含协同流程与已核实状态。
 - **Git Vault Sync 保持关闭**：`autoSyncEnabled=false`、`syncOnStartup=false`，`lastSyncAt=0`，知识库未初始化 `.git`，未执行任何同步；用户已选择方案 C（暂不同步，待学习后再考虑新建私有仓库的方案 A）。
 - 2027-01-02：用户创建的 Fine-grained PAT 因截图完整暴露已按泄露处置——用户在 GitHub 删除/吊销该令牌并清空 Obsidian 插件中的 token，`data.json` 核实时 token 为空。本记录不记录任何令牌值。
+
+## 6. 合并后补记（2027-01-02 13:39 +08 核实）
+
+第 3、4 节中的“待确认/未完成”是记录生成时点的状态；截至本补记，后续结果如下：
+
+- [x] WorkBuddy 已通过 GitHub 连接器读取 `dsh/workbuddy-collab` 下 5 个文件，并同意协作流程（Git Vault Sync 保持关闭）
+- [x] WorkBuddy 本机 headless 实测：执行 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"`，stdout 输出 `DSH_OK`，退出码 0；stderr 仅为模型列表与 reasoning 日志，无凭据内容；结论已写入知识库 `.workbuddy/memory/2027-01-02.md`
+- [x] WorkBuddy 评审 PR #4：全部符合验收标准，可合并；但 PR 评论、提交 Review、合并均返回 `403 Resource not accessible by integration`，因此由用户在 GitHub 网页代发评论（13:30:41）并合并 PR #4（Merge commit `9cddb5b`，13:31:28）；Issue #3 于 13:31:29 自动关闭
+- [x] WorkBuddy 评审 PR #2 通过；PR #2 评论/合并同样受 403 限制，由用户代发评论（13:37:32）并于 13:37:54 合并（合并提交 `e9f1bfc`）
+- 连接器能力边界（实测）：读取分支文件、PR 详情/文件、Issue 列表、commit diff 等只读能力可用；创建 PR/更新 PR/创建 Issue 仅弹交互表单、需用户手工提交（本次表单提交未在 GitHub 生成 Issue，Issue #3 由用户在网页手动创建）；评论、Review、合并不可用（403，缺少 Issues / Pull requests 写权限）
+- 说明：PR #4 与 PR #2 的评审结论均以用户代发评论形式记录（各 1 条评论、0 个 GitHub 正式 Review）；GitHub 上的合并由用户 `woshishui-aixuexi` 完成，DSH 未自行合并
+- 安全边界不变：`mygithub` 为 public 仓库；本补记不含任何 token、密钥、连接器凭据、个人隐私或知识库私有内容；Git Vault Sync 仍保持关闭、无有效令牌、未执行任何同步

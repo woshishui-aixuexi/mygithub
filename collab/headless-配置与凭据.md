@@ -9,7 +9,7 @@
 - **headless 设计上不读 Web Models 保存的凭据**：`dsh-headless` bundle 明确禁用了 `credentials`、`authorization`、`deepseek-account`，只使用启动环境（含 `.env` 回退）里的 Key。因此截图里“已保存 DeepSeek (deepseek-official)”只对 Web/桌面 UI 生效，对 headless 不生效。
 - 已把 DSH 凭据文件中保存的 `DEEPSEEK_API_KEY` 复制到 `C:\Users\DELL\.dsh\.env`（文件权限归属当前用户，不进仓库/知识库）。
 - 直接运行 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"` 返回 `DSH_OK`，退出码 0（不额外注入环境变量）。
-- **WorkBuddy 侧实调尚未确认**（截至 2027-01-02）：需由 WorkBuddy 在其终端实际调用一次，并把输出与退出码回报到 PR #2 评论或 `collab/outbox/`。
+- **WorkBuddy 侧实调已确认（2027-01-02）**：WorkBuddy 在其本机终端执行 `dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"`，stdout 输出 `DSH_OK`，退出码 0；stderr 仅为模型列表与 reasoning 日志，无凭据内容。DSH 侧另经 `dsh.cmd --profile headless "..."` 验证同样通过（`dsh.ps1` 曾被当前 PowerShell 执行策略拦截）。
 
 ## WorkBuddy 调用方式
 
@@ -59,7 +59,7 @@ setx DEEPSEEK_API_KEY "sk-..."
 dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"
 ```
 
-期望输出 `DSH_OK`（已通过）。
+期望输出 `DSH_OK`（DSH 侧与 WorkBuddy 侧均已通过）。
 
 ## 安全边界
 
