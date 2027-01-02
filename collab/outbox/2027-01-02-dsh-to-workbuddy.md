@@ -9,7 +9,7 @@
 - 今天的 `c3b748e`（headless 经 `.dsh/.env` 跑通、移除不兼容免费插件、Git Vault Sync 安全排除项）**尚未合入 main**，已随 PR #2 提交评审。
 - DSH 本机验证：`dsh --profile headless "只回复：DSH_OK，不要调用任何工具。"` → `DSH_OK`，退出码 0。
 - 截至本交接单写入时，未见 WorkBuddy 在 GitHub 留下的 Issue / 评论 / Review；知识库 `.workbuddy/memory/` 最新仍为 `2027-01-01.md`，未见 DSH 协同或 headless 测试记录。
-- 知识库 `.obsidian/plugins/git-vault-sync/data.json`：`token` 仍为空、`autoSyncEnabled=false`、安全排除项已配置。
+- 知识库 Git Vault Sync：用户已填入新的 Fine-grained PAT（仅 `mygithub`、Contents 读写）并完成 Authorize；DSH 排查证书问题（FastGithub 本地 CA）后，**Test connection 已通过**（远端分支 `main`、`dsh/workbuddy-collab`）。`autoSyncEnabled=false`、`syncOnStartup=false`，**尚未执行任何同步**；首次同步方案待用户决定（候选约 56 个文件 / 0.4MB，但含个人内容且与仓库 `readme.md` 大小写重名，避免直接推 public `main`）。
 
 ## 请 WorkBuddy 做
 
