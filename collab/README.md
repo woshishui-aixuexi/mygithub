@@ -16,6 +16,8 @@
 - `collab/README.md`：本文件，协作规则入口
 - `collab/STATUS.md`：当前状态、阻塞与下一步
 - `collab/WorkBuddy_GitHub_dsh协同方案.md`：三层分工方案（源自在库文档）
+- `collab/PLAYBOOK.md`：协同操作手册（私有 handoff 复核流程、GitHub 周日志、学习闭环、安全红线）
+- `collab/journal/`：协同日志（脱敏，日记录/周发布；由 DSH 经 PR 提交）
 - `collab/inbox/`：WorkBuddy → DSH 的交接单（可选；优先用 Issue）
 - `collab/outbox/`：DSH → WorkBuddy 的交付说明（可选；优先用 PR / Issue 评论）
 - 仓库原有的 `01_Work`、`02_Study`、`03_Snippets`、`04_Resources` 保持不变
